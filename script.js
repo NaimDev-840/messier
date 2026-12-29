@@ -33,10 +33,17 @@ random.addEventListener("click", async () => {
       Math.floor(Math.random() * messierObjects.length)
     ];
 
-    objectName.textContent = "Name of the object: ", object.name || object.id;
-    objectType.textContent = "Object type: ", object.type || "Unknown";
-    objectConstellation.textContent = "Located in the: ", object.constellation || "Unknown", "constellation";
-    objectMagnitude.textContent = "Magnitude of: ", object.magnitude ?? "Unknown";
+    objectName.textContent =
+    `Name of the object: ${object.name || object.id}`;
+    
+    objectType.textContent =
+    `Object type: ${object.type || "Unknown"}`;
+
+    objectConstellation.textContent =
+    `Located in the: ${object.constellation || "Unknown"} constellation`;
+    
+    objectMagnitude.textContent =
+    `Magnitude: ${object.magnitude ?? "Unknown"}`;
 
     main.hidden = false;
   } catch (error) {
