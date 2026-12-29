@@ -18,21 +18,28 @@ async function loadMessierObjects() {
   messierObjects = await response.json();
 }
 
-const objectsLoaded = loadMessierObjects();
+const objectsLoaded = loadMessierObjects().catch((error) => {
+  console.error(error);
+  throw error;
+});
 
 random.addEventListener("click", async () => {
-  await objectsLoaded;
+  try {
+    await objectsLoaded;
 
-  if (messierObjects.length === 0) return;
+    if (messierObjects.length === 0) return;
 
-  const object = messierObjects[
-    Math.floor(Math.random() * messierObjects.length)
-  ];
+    const object = messierObjects[
+      Math.floor(Math.random() * messierObjects.length)
+    ];
 
-  objectName.textContent = object.name || object.id;
-  objectType.textContent = object.type || "Unknown";
-  objectConstellation.textContent = object.constellation || "Unknown";
-  objectMagnitude.textContent = object.magnitude ?? "Unknown";
+    objectName.textContent = object.name || object.id;
+    objectType.textContent = object.type || "Unknown";
+    objectConstellation.textContent = object.constellation || "Unknown";
+    objectMagnitude.textContent = object.magnitude ?? "Unknown";
 
-  main.hidden = false;
+    main.hidden = false;
+  } catch (error) {
+    alert("Could not load messier.json. Run the page from a local web server.");
+  }
 });
