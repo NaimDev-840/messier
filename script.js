@@ -11,14 +11,21 @@ let messierObjects = [];
 async function loadMessierObjects() {
   const response = await fetch("messier.json");
   
+  if (!response.ok) {
+        throw new Error(`Could not load JSON: ${response.status}`);
+    }
+  
   messierObjects = await response.json();
 }
+
 loadMessierObjects();
 
 random.addEventListener("click", () => {
+    if (messierObjects.lenght === 0) return;
+
     const object = 
         Math.floor[Math.random() * messierObjects.length];
-
+        
     objectName.textContent = object.name || object.id;
     objectType.textContent = object.type || "Unknown";
     objectConstellation.textContent = object.constellation || "Unknown";
