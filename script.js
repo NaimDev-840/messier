@@ -1,0 +1,28 @@
+const random = document.getElementById("random");
+const main = document.querySelector("main");
+
+const objectName = document.getElementById("name");
+const objectType = document.getElementById("type");
+const objectConstellation = document.getElementById("constellation");
+const objectMagnitude = document.getElementById("magnitude");
+
+let messierObjects = [];
+
+async function loadMessierObjects() {
+  const response = await fetch("messier.json");
+  
+  messierObjects = await response.json();
+}
+loadMessierObjects();
+
+random.addEventListener("click", () => {
+    const object = 
+        Math.floor[Math.random() * messierObjects.length];
+
+    objectName.textContent = object.name || object.id;
+    objectType.textContent = object.type || "Unknown";
+    objectConstellation.textContent = object.constellation || "Unknown";
+    objectMagnitude.textContent = object.magnitude || "Unknown";
+
+    main.hidden = false;
+})
