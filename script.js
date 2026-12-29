@@ -10,26 +10,29 @@ let messierObjects = [];
 
 async function loadMessierObjects() {
   const response = await fetch("messier.json");
-  
+
   if (!response.ok) {
-        throw new Error(`Could not load JSON: ${response.status}`);
-    }
-  
+    throw new Error(`Could not load JSON: ${response.status}`);
+  }
+
   messierObjects = await response.json();
 }
 
-loadMessierObjects();
+const objectsLoaded = loadMessierObjects();
 
-random.addEventListener("click", () => {
-    if (messierObjects.lenght === 0) return;
+random.addEventListener("click", async () => {
+  await objectsLoaded;
 
-    const object = 
-        Math.floor[Math.random() * messierObjects.length];
-        
-    objectName.textContent = object.name || object.id;
-    objectType.textContent = object.type || "Unknown";
-    objectConstellation.textContent = object.constellation || "Unknown";
-    objectMagnitude.textContent = object.magnitude || "Unknown";
+  if (messierObjects.length === 0) return;
 
-    main.hidden = false;
-})
+  const object = messierObjects[
+    Math.floor(Math.random() * messierObjects.length)
+  ];
+
+  objectName.textContent = object.name || object.id;
+  objectType.textContent = object.type || "Unknown";
+  objectConstellation.textContent = object.constellation || "Unknown";
+  objectMagnitude.textContent = object.magnitude ?? "Unknown";
+
+  main.hidden = false;
+});
