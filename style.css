@@ -27,3 +27,7 @@ body {
 main {
     font-family: 'JetBrains Mono', monospace;
 }
+
+#image {
+    max-height: 480px;
+}

@@ -2,9 +2,9 @@ const random = document.getElementById("random");
 const main = document.querySelector("main");
 
 const objectName = document.getElementById("name");
+const objectImage = document.getElementById("image")
 const objectType = document.getElementById("type");
 const objectConstellation = document.getElementById("constellation");
-const objectMagnitude = document.getElementById("magnitude");
 
 let messierObjects = [];
 
@@ -15,7 +15,8 @@ async function loadMessierObjects() {
     throw new Error(`Could not load JSON: ${response.status}`);
   }
 
-  messierObjects = await response.json();
+  const catalogue = await response.json();
+  messierObjects = Object.values(catalogue.data);
 }
 
 const objectsLoaded = loadMessierObjects().catch((error) => {
@@ -33,18 +34,22 @@ random.addEventListener("click", async () => {
       Math.floor(Math.random() * messierObjects.length)
     ];
 
-    objectName.textContent = object.name
-    ? `ID: ${object.id} - Name: ${object.name}`
-    : `ID: ${object.id}`;
-    
-    objectType.textContent =
-    `Object type: ${object.type || "Unknown"}`;
+    const id = object.messierNumber
+    ? `M${object.messierNumber}`
+    : "Unknown";
 
-    objectConstellation.textContent =
-    `Located in the: ${object.constellation || "Unknown"} constellation`;
-    
-    objectMagnitude.textContent =
-    `Magnitude: ${object.magnitude ?? "Unknown"}`;
+    objectName.textContent = object.name
+    ? `ID: ${id} - Name: ${object.name}`
+    : `ID: ${id}`;
+
+    objectImage.src = object.image || "";
+    objectImage.alt = object.name
+    ? `${object.name} image`
+    : `${id} image`
+
+    objectType.textContent = `Object type: ${object.type || "Unknown"}`;
+
+    objectConstellation.textContent = `Located in the: ${object.constellation || "Unknown"} constellation`;
 
     main.hidden = false;
   } catch (error) {
