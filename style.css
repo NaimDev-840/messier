@@ -49,8 +49,7 @@ main {
 
 #image {
     display: block;
-    width: 100%;
-    max-width: 480px;
+    width: min(100%, 360px);
     height: auto;
     margin: 0 auto;
 }
@@ -77,8 +76,7 @@ footer {
     }
 
     #image {
-        width: 100%;
-        max-width: 100%;
+        width: min(100%, 320px);
         max-height: 45vh;
         object-fit: contain;
     }
