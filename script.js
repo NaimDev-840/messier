@@ -33,8 +33,9 @@ random.addEventListener("click", async () => {
       Math.floor(Math.random() * messierObjects.length)
     ];
 
-    objectName.textContent =
-    `Name of the object: ${object.name || object.id}`;
+    objectName.textContent = object.name
+    ? `ID: ${object.id} - Name: ${object.name}`
+    : `ID: ${object.id}`;
     
     objectType.textContent =
     `Object type: ${object.type || "Unknown"}`;
