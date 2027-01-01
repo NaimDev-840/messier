@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+
+body {
+    background-color: #071B2B;
+    color: #F8FAFC;
+    text-align: center;
+}
+
+#title {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+#subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+#random {
+    background-color: #38BDF8;
+    color: #060913;
+}
+
+main {
+    font-family: 'JetBrains Mono', monospace;
+}
