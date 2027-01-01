@@ -43,13 +43,14 @@ button {
     font-weight: 700;
     border-radius: 10px;
     border-color: #060913;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 button:hover {
     color: #38BDF8;
     background-color: #060913;
     border-color: #38BDF8;
-    transform: scale(0.97);}
+    transform: scale(1.05);}
 
 button:active {
     transform: scale(0.97);
