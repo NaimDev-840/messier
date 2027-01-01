@@ -33,7 +33,7 @@ footer {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-#random {
+button {
     width: fit-content;
     align-self: center;
     padding: 10px 16px;
@@ -41,6 +41,18 @@ footer {
     color: #060913;
     font-family: 'Space Grotesk', monospace;
     font-weight: 700;
+    border-radius: 10px;
+    border-color: #060913;
+}
+
+button:hover {
+    color: #38BDF8;
+    background-color: #060913;
+    border-color: #38BDF8;
+    transform: scale(0.97);}
+
+button:active {
+    transform: scale(0.97);
 }
 
 main {
