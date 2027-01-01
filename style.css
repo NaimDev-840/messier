@@ -6,6 +6,11 @@
 
 
 body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
     background-color: #071B2B;
     color: #F8FAFC;
     text-align: center;
@@ -20,8 +25,13 @@ body {
 }
 
 #random {
+    width: fit-content;
+    align-self: center;
+    padding: 10px 16px;
     background-color: #38BDF8;
     color: #060913;
+    font-family: 'Space Grotesk', monospace;
+    font-weight: 700;
 }
 
 main {
@@ -30,4 +40,16 @@ main {
 
 #image {
     max-height: 480px;
+}
+
+footer {
+    margin-top: auto;
+    padding: 20px 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@media (max-width: 600px) {
+    #image {
+        max-width: 480px;
+    }
 }
