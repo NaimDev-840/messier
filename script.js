@@ -45,6 +45,15 @@ random.addEventListener("click", async () => {
 
     selectedObject = object;
 
+    details[0].textContent =
+      `Magnitude: ${object.magnitude ?? "Unknown"}`;
+    details[1].textContent =
+      `Size: ${object.size || "Unknown"}`;
+    details[2].textContent =
+      `Distance: ${object.distance ?? "Unknown"} light-years`;
+    details[3].textContent =
+      `It is ${object.viewingDifficulty || "Unknown"} to see in ${object.viewingSeason || "Unknown"}`;
+
     const id = object.messierNumber
     ? `M${object.messierNumber}`
     : "Unknown";
@@ -74,15 +83,6 @@ info.addEventListener("click", () => {
   details.forEach((detail) => {
     detail.hidden = !detailsAreHidden;
   });
-  
-  details[0].textContent =
-    `Magnitude: ${selectedObject.magnitude ?? "Unknown"}`;
-  details[1].textContent =
-    `Size: ${selectedObject.size || "Unknown"} light-years`;
-  details[2].textContent =
-    `Distance: ${selectedObject.distance ?? "Unknown"} light-years`;
-  details[3].textContent =
-    `It is ${selectedObject.viewingDifficulty || "Unknown"} to see in ${selectedObject.viewingSeason || "Unknown"}`;
 
   info.textContent = detailsAreHidden ? "Less Info" : "More Info"
 })
