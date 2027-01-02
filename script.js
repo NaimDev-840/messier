@@ -48,7 +48,7 @@ random.addEventListener("click", async () => {
     details[0].textContent =
       `Magnitude: ${object.magnitude ?? "Unknown"}`;
     details[1].textContent =
-      `Size: ${object.size || "Unknown"}`;
+      `Size: ${object.size || "Unknown"} light-years`;
     details[2].textContent =
       `Distance: ${object.distance ?? "Unknown"} light-years`;
     details[3].textContent =
